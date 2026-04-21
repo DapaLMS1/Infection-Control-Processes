@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treatment Room Decontamination</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            darkPurple: '#532A8C',
+                            midPurple: '#9D8ABB',
+                            lightPurple: '#C3ACE8',
+                            green: '#7ABF49',
+                            lightGreen: '#96BF78',
+                            lightGray: '#F2F2F2'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth transitions */
+        .fade-enter {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .fade-enter-active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 300ms ease-out, transform 300ms ease-out;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* Hide scrollbar for horizontal tabs */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-brand-lightGray min-h-screen text-gray-800 font-sans p-4 md:p-6 lg:p-8 text-sm md:text-base">
+
+    <div class="w-full mx-auto space-y-6">
+        
+        <!-- Header Section -->
+        <header class="bg-white rounded-2xl shadow-sm p-5 md:p-6 border-t-8 border-brand-darkPurple">
+            <div class="flex items-start md:items-center gap-3 mb-3">
+                <div class="bg-brand-lightPurple/30 p-2.5 rounded-lg text-brand-darkPurple">
+                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-brand-darkPurple tracking-tight">The Clinical Treatment Room</h1>
+                    <h2 class="text-lg md:text-xl font-medium text-brand-midPurple mt-1">(Surgery) Decontamination</h2>
+                </div>
+            </div>
+            <p class="text-base text-gray-600 mt-2">
+                This area requires a meticulous, systematic process between every patient to ensure a safe environment for both staff and the next patient. Select a step below to view the detailed protocol.
+            </p>
+        </header>
+
+        <!-- Interactive Section -->
+        <div class="flex flex-col gap-4">
+            
+            <!-- Top Navigation / Cards -->
+            <div class="flex overflow-x-auto hide-scrollbar gap-3 pb-2 snap-x" id="cards-container">
+                <!-- Cards injected via JS -->
+            </div>
+
+            <!-- Content Display Area -->
+            <div class="w-full">
+                <div class="bg-white rounded-2xl shadow-lg border border-brand-lightPurple/30 p-5 md:p-8 min-h-[400px] relative overflow-hidden flex flex-col" id="details-container">
+                    <!-- Default State -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-brand-lightPurple/10" id="empty-state">
+                        <i data-lucide="mouse-pointer-click" class="w-12 h-12 text-brand-midPurple mb-3 animate-bounce"></i>
+                        <h3 class="text-lg font-semibold text-brand-darkPurple">Select a Process Step</h3>
+                        <p class="text-sm text-gray-500 mt-2">Click on any of the decontamination stages above to view the required actions.</p>
+                    </div>
+                    
+                    <!-- Content State -->
+                    <div id="content-state" class="hidden">
+                        <div class="flex items-center gap-3 mb-5 pb-5 border-b border-gray-100">
+                            <div id="content-icon-wrapper" class="p-2.5 rounded-xl bg-brand-green/20 text-brand-green">
+                                <span id="content-step-number" class="text-xl font-bold">1</span>
+                            </div>
+                            <h2 id="content-title" class="text-xl font-bold text-brand-darkPurple">Title</h2>
+                        </div>
+                        <div id="content-body" class="prose prose-purple prose-sm md:prose-base max-w-none text-gray-700 space-y-4">
+                            <!-- Dynamic Content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Data for the interactive framework
+        const processData = [
+            {
+                id: 'step1',
+                stepNum: '1',
+                title: 'Clearance & Instrument Management',
+                shortTitle: 'Clearance & Management',
+                icon: 'trash-2',
+                summary: 'Remove all biohazards from the active zone.',
+                color: 'text-brand-darkPurple',
+                bg: 'bg-brand-darkPurple',
+                body: `
+                    <p class="text-gray-600 mb-4 font-medium">Before cleaning can begin, all biohazards must be removed from the "active" zone.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-start gap-3">
+                            <div class="p-2 bg-brand-lightPurple/20 text-brand-midPurple rounded-lg shrink-0 mt-0.5"><i data-lucide="droplet" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="font-bold text-brand-darkPurple">Flush Waterlines</h4>
+                                <p class="text-sm mt-1">Run water through all high-speed handpiece and triplex water lines for at least <strong>30 seconds</strong> to manage biofilm.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-start gap-3">
+                            <div class="p-2 bg-brand-darkPurple/10 text-brand-darkPurple rounded-lg shrink-0 mt-0.5"><i data-lucide="trash" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="font-bold text-brand-darkPurple">Waste Removal</h4>
+                                <p class="text-sm mt-1">The operator (Dentist/OHT) safely disposes of all sharps. The Dental Assistant removes all single-use disposable items (gauze, cotton rolls, barriers) into the appropriate clinical or general waste bins.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-start gap-3">
+                            <div class="p-2 bg-brand-lightPurple/40 text-brand-darkPurple rounded-lg shrink-0 mt-0.5"><i data-lucide="package" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="font-bold text-brand-darkPurple">Instrument Transfer</h4>
+                                <p class="text-sm mt-1">Gather all re-processable instruments and handpieces. Place them in a puncture-proof, leak-proof transport container and take to the Decontamination (Dirty) Zone.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-start gap-3">
+                            <div class="p-2 bg-brand-lightGreen/30 text-brand-green rounded-lg shrink-0 mt-0.5"><i data-lucide="hand" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="font-bold text-brand-darkPurple">Initial Hygiene</h4>
+                                <p class="text-sm mt-1">Remove the contaminated gloves used during the procedure and perform First Hand Hygiene (Alcohol-based hand rub or wash).</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'step2',
+                stepNum: '2',
+                title: 'Zonal Decontamination (Cleaning & Disinfection)',
+                shortTitle: 'Zonal Decontamination',
+                icon: 'spray-can',
+                summary: 'Physical removal of soil and disinfection.',
+                color: 'text-brand-midPurple',
+                bg: 'bg-brand-midPurple',
+                body: `
+                    <p class="text-gray-600 mb-4 font-medium">This stage involves the physical removal of soil followed by disinfection of all clinical contact surfaces.</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-3 mb-4">
+                        <div class="bg-brand-lightPurple/10 p-3 rounded-xl border border-brand-lightPurple/30">
+                            <h4 class="font-bold text-brand-darkPurple text-sm flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4"></i> Don PPE</h4>
+                            <p class="text-xs mt-1">Hand hygiene, fresh single-use gloves (Nitrile preferred), mask, and eyewear.</p>
+                        </div>
+                        <div class="bg-brand-lightPurple/10 p-3 rounded-xl border border-brand-lightPurple/30">
+                            <h4 class="font-bold text-brand-darkPurple text-sm flex items-center gap-2"><i data-lucide="wind" class="w-4 h-4"></i> Dry Time</h4>
+                            <p class="text-xs mt-1">Air dry naturally to meet manufacturer contact time. Wipe dry if needed after time elapses.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-lightGreen/20 text-brand-darkPurple p-3 rounded-xl mb-4 text-sm flex items-start gap-2 border border-brand-lightGreen">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5 text-brand-green"></i>
+                        <p><strong>Note on Agents:</strong> Use TGA-approved pre-moistened wipes or wet dry wipes. <strong>Do not spray directly onto the surface</strong> to avoid contaminated aerosols. Spray into the wipe.</p>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                        <h4 class="font-bold text-brand-darkPurple mb-2 flex items-center gap-2">
+                            <i data-lucide="list-ordered" class="w-4 h-4"></i> Clean Systematically (Cleanest to Most Contaminated)
+                        </h4>
+                        <p class="text-xs text-gray-500 mb-3">Work through zones using a fresh wipe for each area to prevent cross-contamination.</p>
+                        
+                        <div class="space-y-2 text-sm">
+                            <div class="flex gap-2 items-start"><span class="bg-brand-darkPurple text-white px-2 py-0.5 rounded text-xs font-bold shrink-0">Z1</span> <p>Benchtops, flat surfaces, computer/tech area.</p></div>
+                            <div class="flex gap-2 items-start"><span class="bg-brand-midPurple text-white px-2 py-0.5 rounded text-xs font-bold shrink-0">Z2</span> <p>Overhead Light handles, light shield, adjustable arm.</p></div>
+                            <div class="flex gap-2 items-start"><span class="bg-brand-lightPurple text-brand-darkPurple px-2 py-0.5 rounded text-xs font-bold shrink-0">Z3</span> <p>Operator and Assistant chairs (stools).</p></div>
+                            <div class="flex gap-2 items-start"><span class="bg-brand-lightGray text-brand-darkPurple px-2 py-0.5 rounded text-xs font-bold shrink-0">Z4</span> <p>Patient chair (seat, backrest, headrest, armrests).</p></div>
+                            <div class="flex gap-2 items-start"><span class="bg-brand-lightGreen text-white px-2 py-0.5 rounded text-xs font-bold shrink-0">Z5</span> <p>Bracket surface, control panel, tubing, coupling attachments.</p></div>
+                            <div class="flex gap-2 items-start"><span class="bg-brand-green text-white px-2 py-0.5 rounded text-xs font-bold shrink-0">Z6</span> <p>Assistant’s suction tubing, coupling attachments, triplex outer, spittoon bowl, tumbler area.</p></div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'step3',
+                stepNum: '3',
+                title: 'Room Reset & Barrier Placement',
+                shortTitle: 'Reset & Barriers',
+                icon: 'check-circle-2',
+                summary: 'Prepare the room for the next clinical session.',
+                color: 'text-brand-green',
+                bg: 'bg-brand-green',
+                body: `
+                    <p class="text-gray-600 mb-4 font-medium">Once the room is decontaminated, it must be safely reset for the next clinical session.</p>
+
+                    <div class="relative border-l-2 border-brand-green/30 ml-3 pl-5 space-y-4 py-2">
+                        
+                        <div class="relative">
+                            <div class="absolute -left-[29px] top-1 bg-white border-2 border-brand-green rounded-full p-1">
+                                <div class="w-2 h-2 bg-brand-green rounded-full"></div>
+                            </div>
+                            <h4 class="font-bold text-brand-darkPurple text-sm">Visual Inspection</h4>
+                            <p class="text-sm mt-0.5 text-gray-600">Ensure all surfaces are free of visible debris, blood, or moisture.</p>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -left-[29px] top-1 bg-white border-2 border-brand-green rounded-full p-1">
+                                <div class="w-2 h-2 bg-brand-green rounded-full"></div>
+                            </div>
+                            <h4 class="font-bold text-brand-darkPurple text-sm">Apply Barriers</h4>
+                            <p class="text-sm mt-0.5 text-gray-600">If required by practice policy, place fresh, single-use barrier wraps on high-touch areas (e.g., overhead light handles, control panels, and triplex handles).</p>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -left-[29px] top-1 bg-white border-2 border-brand-green rounded-full p-1">
+                                <div class="w-2 h-2 bg-brand-green rounded-full"></div>
+                            </div>
+                            <h4 class="font-bold text-brand-darkPurple text-sm">Glove Change</h4>
+                            <p class="text-sm mt-0.5 text-gray-600">If gloves become compromised or heavily soiled during cleaning, discard them and perform hand hygiene before handling clean barriers or sterile instrument packs.</p>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -left-[29px] top-1 bg-white border-2 border-brand-green rounded-full p-1">
+                                <div class="w-2 h-2 bg-brand-green rounded-full"></div>
+                            </div>
+                            <h4 class="font-bold text-brand-darkPurple text-sm">Aseptic Setup</h4>
+                            <p class="text-sm mt-0.5 text-gray-600">Place required sterile instrument cassettes/pouches in the clean zone. Ensure they remain sealed until the patient is seated and the procedure is ready.</p>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -left-[29px] top-1 bg-white border-2 border-brand-green rounded-full p-1">
+                                <div class="w-2 h-2 bg-brand-green rounded-full"></div>
+                            </div>
+                            <h4 class="font-bold text-brand-darkPurple text-sm">Final Hand Hygiene</h4>
+                            <p class="text-sm mt-0.5 text-gray-600">Perform final hand hygiene after the room is reset and before greeting the next patient.</p>
+                        </div>
+
+                    </div>
+                `
+            }
+        ];
+
+        // Initialize UI
+        document.addEventListener('DOMContentLoaded', () => {
+            const cardsContainer = document.getElementById('cards-container');
+            
+            // Render Cards
+            processData.forEach((item) => {
+                const card = document.createElement('button');
+                card.className = `flex-1 min-w-[260px] text-left bg-white p-3 md:p-4 rounded-xl shadow-sm border-2 border-transparent hover:border-brand-lightPurple hover:shadow-md transition-all duration-200 group flex items-center gap-3 relative overflow-hidden snap-start`;
+                card.id = `card-${item.id}`;
+                card.onclick = () => selectCard(item.id);
+                
+                card.innerHTML = `
+                    <div class="absolute bottom-0 left-0 right-0 h-1.5 ${item.bg} opacity-30 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="p-2 rounded-full bg-brand-lightGray border border-brand-lightPurple/20 text-gray-400 group-hover:${item.color} group-hover:bg-brand-lightPurple/10 transition-colors w-10 h-10 flex items-center justify-center shrink-0">
+                        <span class="font-black text-lg">${item.stepNum}</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-gray-800 text-sm md:text-base group-hover:text-brand-darkPurple transition-colors leading-tight">${item.shortTitle}</h3>
+                        <p class="text-[11px] text-gray-500 mt-0.5 hidden md:block line-clamp-1">${item.summary}</p>
+                    </div>
+                `;
+                cardsContainer.appendChild(card);
+            });
+
+            // Initialize icons
+            lucide.createIcons();
+        });
+
+        // Handle Selection
+        function selectCard(id) {
+            const selectedData = processData.find(item => item.id === id);
+            if (!selectedData) return;
+
+            // Update Card Styles (Active state)
+            processData.forEach(item => {
+                const card = document.getElementById(`card-${item.id}`);
+                const numberBadge = card.querySelector('.rounded-full');
+                const bottomIndicator = card.querySelector('.absolute');
+
+                if (item.id === id) {
+                    card.classList.add('border-brand-darkPurple', 'bg-brand-lightPurple/5');
+                    card.classList.remove('border-transparent', 'bg-white');
+                    bottomIndicator.classList.add('opacity-100');
+                    bottomIndicator.classList.remove('opacity-30');
+                    
+                    numberBadge.classList.remove('bg-brand-lightGray', 'text-gray-400', 'border-brand-lightPurple/20');
+                    numberBadge.className = `p-2 rounded-full ${item.bg} text-white transition-colors w-10 h-10 flex items-center justify-center shrink-0 shadow-sm`;
+                } else {
+                    card.classList.remove('border-brand-darkPurple', 'bg-brand-lightPurple/5');
+                    card.classList.add('border-transparent', 'bg-white');
+                    bottomIndicator.classList.remove('opacity-100');
+                    bottomIndicator.classList.add('opacity-30');
+
+                    numberBadge.className = `p-2 rounded-full bg-brand-lightGray border border-brand-lightPurple/20 text-gray-400 group-hover:${item.color} group-hover:bg-brand-lightPurple/10 transition-colors w-10 h-10 flex items-center justify-center shrink-0`;
+                }
+            });
+
+            // Update Content Area
+            const emptyState = document.getElementById('empty-state');
+            const contentState = document.getElementById('content-state');
+            const detailsContainer = document.getElementById('details-container');
+            
+            // Hide empty state
+            emptyState.style.display = 'none';
+            
+            // Prep transition
+            contentState.classList.remove('hidden');
+            contentState.classList.remove('fade-enter-active');
+            contentState.classList.add('fade-enter');
+            
+            // Update Data
+            document.getElementById('content-step-number').textContent = selectedData.stepNum;
+            document.getElementById('content-title').textContent = selectedData.title;
+            document.getElementById('content-body').innerHTML = selectedData.body;
+            
+            const iconWrapper = document.getElementById('content-icon-wrapper');
+            iconWrapper.className = `p-2 text-white ${selectedData.bg} shadow-md w-10 h-10 flex items-center justify-center rounded-lg shrink-0`;
+            
+            // Re-init lucide icons for newly injected HTML
+            lucide.createIcons();
+
+            // Trigger animation frame for transition and mobile scroll
+            requestAnimationFrame(() => {
+                contentState.classList.remove('fade-enter');
+                contentState.classList.add('fade-enter-active');
+                
+                // On mobile devices (stacked layout), smoothly scroll down to the content
+                if (window.innerWidth < 768) {
+                    setTimeout(() => {
+                        detailsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 100);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
